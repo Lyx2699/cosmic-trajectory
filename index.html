@@ -236,6 +236,8 @@ footer .f-note{max-width:640px;margin:0 auto;font-size:12px}
       <div class="hl"><b>&lt;10ms 音画差</b><span>单解码器锁相</span></div>
       <div class="hl"><b>1–6ms 硬件重建</b><span>本机 GPU 逐帧计算</span></div>
       <div class="hl"><b>ESC 退出</b><span>头显内即时退回桌面</span></div>
+      <div class="hl"><b>133 fps</b><span>影院内实时渲染帧率</span></div>
+      <div class="hl"><b>14 个真实模块</b><span>调试库不含已停用功能</span></div>
     </div>
     <section id="download" style="padding-top:36px">
   <div class="wrap">
@@ -337,7 +339,7 @@ footer .f-note{max-width:640px;margin:0 auto;font-size:12px}
       <p>当前为 v127.8.0：音画无损直通、双激光杜比视界、逐帧峰值自动映射、硬件实时重建与 WebXR 立体影院。</p>
     </div>
     <div class="timeline">
-      <div class="tl-item"><div class="v">v127.8.0 · 本版</div><div class="d"><b>只保留真实存在的能力</b>：开发者调试资源库重写为当前版本真实存在的 14 个模块（原生 GPU 增强、硬件实时重建、杜比视界映射、逐帧峰值映射、音画无损直通、7.1.4 对象音频、杜比全景声输出、3D 变换、4D 弧形大屏、VR 头显立体影院、影院播放链路、宇宙影厅场景、影院信息角标、全平台链接解析），历史停用项与不存在功能的叙述全部删除；新手教程整块移除；DLSS5 面板与相关入口一并清除，官网功能列表与包内实际功能一一对齐。</div></div>
+      <div class="tl-item"><div class="v">v127.8.0 · 本版</div><div class="d"><b>只保留真实存在的能力</b>：开发者调试资源库重写为当前版本真实存在的 14 个模块（原生 GPU 增强、硬件实时重建、杜比视界映射、逐帧峰值映射、音画无损直通、7.1.4 对象音频、杜比全景声输出、3D 变换、4D 弧形大屏、VR 头显立体影院、影院播放链路、宇宙影厅场景、影院信息角标、全平台链接解析），历史停用项与不存在功能的叙述全部删除；新手教程整块移除；旧神经渲染插件面板与相关入口一并清除，官网功能列表与包内实际功能一一对齐。</div></div>
       <div class="tl-item"><div class="v">v127.7.0</div><div class="d"><b>影院内音画全部无损流映射与输出</b>：画面离屏渲染目标从按窗口宽度改为按原生像素（实测 3840×2144），头显贴图同步到 3840×2160；音频新增无损模式并默认开启，直接交给解码器直出、不再接入任何 WebAudio 处理链，PC 侧并行的第二条音轨在无损时停用，只保留一条解码链以锁相。实测 PQ 白块 0%、裁切 0%、117–165fps，12 秒播放的 currentTime 与墙钟差 −6.8ms。</div></div>
       <div class="tl-item"><div class="v">v127.6.0</div><div class="d"><b>应用内原生 WebXR 立体影院</b>：不再用虚拟大屏镜像冒充 VR。影厅几何与影片纹理直接生成左右眼视图提交交换链，转头有视差与头部遮挡；桌面窗口保留为控制台，按钮、进度与参数沿用影院内同一套，不另开窗口；进入头显后按 ESC 即时退出。</div></div>
       <div class="tl-item"><div class="v">v127.0 – v127.5</div><div class="d"><b>双激光杜比视界与逐帧峰值映射</b>：影院画布接入与真实双激光影厅一致的双层映射，PQ 走绝对亮度、HLG 保持 SDR 兼容，两条曲线各自独立；色域转换先于色调映射完成，高光滚降不切白、暗部保留细节；峰值改为逐帧自动分析，不再提供手调档位。原生 GPU 整帧离屏后处理同时支持 2K / 4K / 8K 硬件逐帧重建，纹理与光影全部在本机显卡上完成，单帧 1–6ms。</div></div>
