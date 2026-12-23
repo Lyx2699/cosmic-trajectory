@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Cosmic trajectory · 深空影院 Deep space cinema v1.3 · 音画无损直通 · 双激光双层杜比视界 · 强光DV</title>
+<meta name="description" content="Cosmic trajectory（宇宙轨迹）出品的深空影院 Deep space cinema v1.3：PC v127.13.23 / Android v127.13.23。音画全走无损链路——PCM 1:1 直送（移动端由视频元素原生 PCM 直出，不进 WebAudio、不重采样）+ 原生像素纹理上屏；双激光 BL+EL 双层杜比视界（PQ 绝对亮度 / HLG 兼容 SDR，先色域转换再逐帧映射）+ 强光DV（GPU 空间光重建：亮度反投影成带距离的真实空间光，再做透射/反射/折射色散/间接反弹，12 方向×4 级半径半球积分取平均，光源本体不重复提亮、不蒙雾，强光自然爆发而非模糊光晕）；峰值亮度逐帧自动，不可手调；原生 GPU 硬件实时重建（PC 2K/4K，移动端 2K/4K）；应用内 WebXR 立体影院（Windows）；单块 180° 4D 弧形大屏与 12 种 3D 映射；7.1.4 对象空间音频与 JOCForge E-AC-3 JOC 输出；全平台链接解析。">
+<meta property="og:title" content="Cosmic trajectory · 深空影院 Deep space cinema v1.3 · 音画无损直通 · 双激光双层杜比视界 · 强光DV">
+<meta property="og:description" content="音画无损直通（PCM 1:1 + 原生像素）+ 双激光 BL+EL 双层杜比视界 PQ/HLG + 强光DV 空间光重建/光传输 + 逐帧峰值自动 + 原生 GPU 硬件实时重建（PC 2K/4K · 移动端 2K/4K）+ WebXR 立体影院（Windows）+ 单块 180° 4D 弧形大屏 + 7.1.4 对象空间音频；PC v127.13.23 / Android v127.13.23。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070812'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%2322d3ee' stroke-width='3'/%3E%3Ccircle cx='47' cy='18' r='4' fill='%238b5cf6'/%3E%3Cpath d='M32 14a18 18 0 0 1 15 8' fill='none' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg0:#04060d; --bg1:#070b18; --bg2:#0a1022;
+  --line:#1d2a46; --line-soft:#16203a;
+  --ink:#e8eefc; --ink-2:#9fb0d8; --ink-3:#6b7ba6;
+  --accent:#22d3ee; --accent-2:#8b5cf6; --accent-3:#34d399;
+  --card:#0a1022; --card-2:#0c1428;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(1200px 700px at 78% -8%,#0e1b3d 0%,transparent 55%),radial-gradient(900px 600px at -10% 28%,#101433 0%,transparent 50%),var(--bg0);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(34,211,238,.25)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* 背景星点画布（装饰层，不挡交互） */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,.topbar{position:relative;z-index:1}
+
+/* ===== 顶栏 ===== */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(4,6,13,.78);border-bottom:1px solid var(--line-soft);backdrop-filter:blur(6px)}
+.topbar .wrap{display:flex;align-items:center;gap:28px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.02em}
+.brand svg{flex-shrink:0}
+.brand .sub{color:var(--ink-3);font-weight:500;font-size:12px}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--ink-2)}
+.nav a:hover{color:var(--accent)}
+@media(max-width:640px){.nav{gap:14px;font-size:13px}.nav .hide-sm{display:none}}
+
+/* ===== Hero ===== */
+.hero{padding:104px 0 72px;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);border:1px solid rgba(34,211,238,.35);border-radius:999px;padding:6px 14px;margin-bottom:26px}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-3);box-shadow:0 0 8px var(--accent-3)}
+.hero h1{font-size:clamp(38px,7vw,72px);font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+.hero h1 .grad{background:linear-gradient(100deg,#22d3ee 10%,#8b5cf6 70%,#34d399 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{max-width:620px;margin:22px auto 8px;color:var(--ink-2);font-size:clamp(15px,2.4vw,18px)}
+.hero .meta{color:var(--ink-3);font-size:13px;margin-bottom:34px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:10px;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card);transition:transform .12s,border-color .12s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn svg{width:17px;height:17px}
+.btn.primary{background:linear-gradient(100deg,#0e7490,#155e75);border-color:rgba(34,211,238,.5);color:#fff}
+.btn.primary:hover{border-color:var(--accent);box-shadow:0 6px 26px rgba(34,211,238,.18)}
+.btn.ghost{color:var(--ink-2)}
+.btn.ghost:hover{color:var(--accent)}
+.hero .note{font-size:12px;color:var(--ink-3);margin-top:18px}
+
+/* ===== 区块通用 ===== */
+section{padding:72px 0}
+.sec-head{max-width:640px;margin:0 auto 44px;text-align:center}
+.sec-head .tag{font-size:13px;color:var(--accent-2);letter-spacing:.1em;margin-bottom:10px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);font-weight:750;letter-spacing:-.01em;text-wrap:balance}
+.sec-head p{color:var(--ink-2);font-size:15px;margin-top:12px}
+
+/* ===== 功能卡 ===== */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px 20px;transition:border-color .15s}
+.feat:hover{border-color:rgba(34,211,238,.4)}
+.feat .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(139,92,246,.12);margin-bottom:14px}
+.feat .ic svg{width:20px;height:20px}
+.feat h3{font-size:16px;font-weight:650;margin-bottom:8px}
+.feat p{font-size:13.5px;color:var(--ink-2);line-height:1.7}
+
+/* 亮点横条 */
+.highlights{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.highlights{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.highlights{grid-template-columns:1fr}}
+.hl{border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;background:var(--card-2)}
+.hl b{display:block;font-size:14px;margin-bottom:5px;color:var(--ink)}
+.hl span{font-size:12.5px;color:var(--ink-3)}
+
+/* ===== 下载区 ===== */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:920px;margin:0 auto}
+@media(max-width:760px){.dl-grid{grid-template-columns:1fr}}
+.dl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.dl .os{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.dl .os svg{width:22px;height:22px}
+.dl .desc{font-size:13px;color:var(--ink-2)}
+.dl .size{font-size:12px;color:var(--ink-3)}
+.dl .ver{display:inline-block;font-size:11.5px;color:var(--accent);border:1px solid rgba(34,211,238,.3);border-radius:6px;padding:2px 8px;width:fit-content}
+.dl a{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 0;border-radius:9px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.4);font-size:14px;font-weight:600;color:var(--accent);transition:background .12s}
+.dl a:hover{background:rgba(34,211,238,.16)}
+.dl a svg{width:16px;height:16px}
+
+/* ===== 文档区 ===== */
+.doc{max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:26px 26px 22px;text-align:center}
+.doc .ic{width:44px;height:44px;border-radius:12px;background:rgba(34,211,238,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.doc .ic svg{width:22px;height:22px}
+.doc h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.doc p{color:var(--ink-2);font-size:14px;margin-bottom:16px}
+.doc a{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:9px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.45);color:var(--accent-2);font-weight:600;font-size:14px}
+.doc a:hover{background:rgba(139,92,246,.2)}
+.doc a svg{width:16px;height:16px}
+
+/* ===== 版本时间轴 ===== */
+.timeline{max-width:820px;margin:0 auto;display:grid;grid-template-columns:max-content 1fr;gap:0;border-left:2px solid var(--line-soft);padding-left:26px}
+@media(max-width:560px){.timeline{grid-template-columns:max-content 1fr;padding-left:18px}}
+.tl-item{display:contents}
+.tl-item .v{grid-column:1;padding:0 26px 26px 0;text-align:right;font-size:12.5px;color:var(--accent);font-weight:650;white-space:nowrap;line-height:1.5}
+.tl-item .d{grid-column:2;position:relative;padding:0 0 26px 22px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.tl-item .d::before{content:"";position:absolute;left:-15px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px rgba(34,211,238,.6)}
+@media(max-width:560px){.tl-item .d::before{left:-25px}}
+.tl-item .d b{color:var(--ink);font-weight:650}
+.tl-item:last-child .d{padding-bottom:0}
+
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line-soft);padding:44px 0 54px;text-align:center;color:var(--ink-3);font-size:13px;line-height:2}
+footer .f-brand{font-size:14px;color:var(--ink-2);font-weight:600;margin-bottom:6px}
+footer .f-note{max-width:640px;margin:0 auto;font-size:12px}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#070812"/><circle cx="32" cy="32" r="14" stroke="#22d3ee" stroke-width="3"/><circle cx="47" cy="18" r="4" fill="#8b5cf6"/><path d="M32 14a18 18 0 0 1 15 8" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></svg>
+      <span>Cosmic trajectory</span>
+      <span class="sub">深空影院</span>
+    </div>
+    <nav class="nav" aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#download">下载</a>
+      <a href="#docs">文档</a>
+      <a href="#versions" class="hide-sm">版本</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker"><span class="dot"></span>v1.3 · PC v127.8.0 · Android v127.10.0 无损直通 · 双激光双层杜比视界</span>
+    <h1>Deep space cinema<br><span class="grad">深空影院 · 宇宙轨迹</span></h1>
+    <p class="lead">把每一段视频放进宇宙——影院内音画全部走无损流映射与输出（PCM 1:1 直送、原生像素纹理上屏，不重编码、不二次压缩），单解码器锁相，音画差始终在 10ms 以内。双激光杜比视界同时支持 PQ 与 HLG，并且始终是 BL+EL 双层叠投：先做色域转换、再逐帧色调映射，PQ 按绝对亮度、HLG 保持 SDR 兼容，高光爆得出来、暗部细节不糊；峰值逐帧自动分析，不需要手调。原生 GPU 整帧离屏后处理，纹理、局部结构、光影全部由本机硬件逐帧实时重建（PC 2K / 4K，移动端 2K / 4K，单帧毫秒级，不走网络重建）。戴上头显（Windows 版）进的是应用内原生 WebXR 三维影厅，不是虚拟大屏镜像。单块 180° 4D 弧形大屏、12 种 3D 映射、7.1.4 动态对象空间音频与全平台链接解析一并可用。</p>
+    <p class="meta">Electron Windows · Android WebView · PC v127.8.0 · Android v127.10.0</p>
+    <div class="cta">
+      <a class="btn primary" href="https://aka.doubaocdn.com/s/1MOarOUjPr" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        下载 Windows 版
+      </a>
+      <a class="btn ghost" href="https://aka.doubaocdn.com/s/Poba2qQawQ" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        下载 Android 版
+      </a>
+    </div>
+    <p class="note">PC v127.8.0 / Android v127.10.0 · 音画无损直通 · 双激光双层杜比视界 · Windows 版为解压即用便携包</p>
+  </div>
+</header>
+
+<main>
+<section id="features" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">FEATURES</div>
+      <h2>把影院搬进宇宙</h2>
+      <p>围绕 4D 影院原理与空间音频构建的渲染管线，双端统一体验。</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4a8 8 0 0 1 16 0v4"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg></div>
+        <h3>音画无损直通</h3>
+        <p>影院内音画全部走无损流映射与输出：PCM 1:1 解码后直接送出声卡，画面用原生像素纹理上屏，不经过任何重编码、二次压缩或降采样。移动端更进一步——默认由视频元素原生 PCM 直出，不进 WebAudio、不重采样、不做任何处理节点，音画共用同一个媒体时钟；面板「🎚 音频链路」一键在无损直通与 7.1.4 对象渲染之间切换，直通增益端点精确到 1.000 / 0.000。</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 9 7l6 10"/><path d="M5.5 14h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>双激光杜比视界 PQ / HLG</h3>
+        <p>与真实杜比双激光影厅一致的双层叠投：BL 基本层 + EL 增强层在线性域相加，没有独立增强轨时由 GPU 逐帧从基本层解析出增强层残差（高频纹理 + 高光余量 + 暗部层次），所以始终是双层而不是单层。真正的硬件原生顺序：先在着色器里做 BT.709 → BT.2020 色域转换，再逐帧色调映射，最后映射到影院画布。PQ 按绝对亮度、HLG 走兼容 SDR 的曲线，两条链参数独立。双机半像素错位双采样 + 激光光阀黑位 + 边缘照度补偿。</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></div>
+        <h3>强光DV（GPU 光能推断 · 紧核爆发 + 衍射星芒）</h3>
+        <p>原生GPU 面板「杜比视界」下的独立开关。开启后由设备 GPU 逐帧从片源里推断高光能量：先提取高光，再生成<strong>紧核光能</strong>（只留 1 texel 高斯，光核外仅数像素真实光晕）与<strong>8 方向衍射星芒</strong>（沿射线取极值，细而锐，不用大半径高斯雾），回灌主片元。太阳、火焰、爆炸核心、金属反光这类<strong>有面积的强光源</strong>会爆出白热核心与尖细星芒，直视的刺眼感接近人眼；一两个像素的界面白点、细笔画文字由面积闸门挡掉，不会满屏冒星。大面积白光按逐帧高光覆盖率自动收敛，不会整幅糊白；半浮点渲染目标消除分色带，画面不会压出块状；全程本机 GPU 逐帧，不走网络。</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V10M11 20V5M16 20v-7M21 20v-4"/></svg></div>
+        <h3>逐帧峰值映射（自动）</h3>
+        <p>每一帧都单独统计场景均值与峰值，按内容自动分配高光与暗部：该亮的地方亮到顶、该暗的地方压住且保留层次，不做整片提亮，也不给手调峰值亮度的入口——映射由画面自己决定。</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v14M17 5v14M2 12h20"/></svg></div>
+        <h3>原生 GPU · 硬件实时重建</h3>
+        <p>整帧离屏后处理，纹理、局部结构与光影全部由本机显卡逐帧实时计算并上屏，不做网络重建、不靠云端回传。四段着色器：边缘导向上采样 + CAS → 2px 局部结构 → 4px 纹理层（织物/金属/皮肤颗粒）→ 8px + 16px 双尺度光影，最后细节自限 ±0.055（绝不出白边光晕）。PC 支持 2K / 4K，移动端 2K / 4K，另有实时着色器满帧与超采样精修两档，关闭即回原始画质。</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h4v6H2zM22 9h-4v6h4"/><path d="M6 12h3M15 12h3"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>应用内 WebXR 立体影院（Windows）</h3>
+        <p>头显里进的是应用内原生渲染的真三维影厅：把影厅几何与影片纹理做成左右眼两路视图直接提交交换链，转头有视差与遮挡，和商场里的 VR 项目一样是实打实的立体空间。桌面窗口保留为控制台，按钮、进度、参数与影院内完全一致，不是另开一套 UI；戴上头显后按 ESC 即可退出。</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 18 0"/><path d="M5.5 15.5 3 18.5h18l-2.5-3"/><path d="M12 11v3"/></svg></div>
+        <h3>4D 弧形大屏 + 12 种 3D 映射</h3>
+        <p>单块连续 180° 弧幕，配合影厅环境壳与一次性飞入；球面全景、弧形曲面、圆柱环绕、波浪、折页、立方体、金字塔、圆环、螺旋、九宫格、柱面阵列等 12 种真实几何映射，偏振光视差让画面在不戴眼镜时也有纵深。</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 3 6.5 6 6.5 10a6.5 6.5 0 0 1-13 0C5.5 9 8 6 12 3z"/><path d="M12 21v-3"/></svg></div>
+        <h3>7.1.4 对象音频 + JOC 输出</h3>
+        <p>7.1.4 动态对象空间音频：13 通道 bed + 天空声道 + HRTF 三维对象，对象按片源音轨坐标在影院空间漂移；需要交付时走 JOCForge 输出真正的 E-AC-3 JOC 杜比全景声。默认状态是无损直通，按下开关才在同一手势内建链并出声（移动端实测约 25ms），关闭即回原生 PCM 直出。</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></div>
+        <h3>宇宙影厅与信息角标</h3>
+        <p>星云、星轨与多层视差构成的宇宙影厅场景，右上角信息条自动识别片源分辨率、杜比视界档位（PQ / HLG）、重建档位与音频状态，不用进面板就能确认当前链路。</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+        <h3>全平台链接解析</h3>
+        <p>B站 / 抖音 / 腾讯 / 优酷等主流平台链接一键解析播放，分享短链直接粘贴即可；本地代理补 Referer、Cookie 与 Range，断流自动从断点续播。</p>
+      </div>
+    </div>
+    <div class="highlights">
+      <div class="hl"><b>PCM 1:1</b><span>音画无损直通，不重编码</span></div>
+      <div class="hl"><b>3840×2160 原生像素</b><span>影院画布按原生像素出图</span></div>
+      <div class="hl"><b>0.05ms 单帧 DV</b><span>逐帧映射开销远低于帧预算</span></div>
+      <div class="hl"><b>&lt;10ms 音画差</b><span>单解码器锁相</span></div>
+      <div class="hl"><b>1–6ms 硬件重建</b><span>本机 GPU 逐帧计算（PC 实测）</span></div>
+      <div class="hl"><b>ESC 退出</b><span>头显内即时退回桌面</span></div>
+      <div class="hl"><b>133 fps</b><span>影院内实时渲染帧率</span></div>
+      <div class="hl"><b>20 个真实模块</b><span>移动端调试库只列本版实有</span></div>
+    </div>
+    <section id="download" style="padding-top:36px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">DOWNLOAD</div>
+      <h2>正式版下载</h2>
+      <p>PC v127.13.23 · Android v127.13.23 · 影院内音画全部走无损流映射与输出：PCM 1:1 直送、原生像素纹理上屏，不重编码、不二次压缩；双激光 BL+EL 双层杜比视界 PQ / HLG，先色域转换再逐帧色调映射，峰值逐帧自动分析；强光DV——设备 GPU 每帧先把画面光源反投影成真实空间中的光（带等效距离的辐射场），再逐像素算 Beer–Lambert 透射、Fresnel 反射、三通道折射色散与半球遮蔽下的间接反弹，12 方向×4 级半径取半球积分平均，满屏碎光也不会被累计溢光洗白，光源本体不被重复提亮（不是模糊光雾）；原生 GPU 硬件实时重建（PC 2K/4K · 移动端 2K/4K）；Windows 端应用内 WebXR 立体影院（头显内真三维影厅，ESC 退出）。移动端开发者调试资源库只保留本版真实存在的 20 个模块，与包内实际功能一一对齐；影院内影厅灰色墙面/吊顶网格已于 v127.10.2 整体删除，弧幕直接浮在深空星空里。Windows 版为解压即用便携包。</p>
+    <div class="dl-grid">
+      <div class="dl">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3h6M10 18h4"/></svg>Windows 版</div>
+        <div class="desc">深空影院桌面端 · Electron x64 · 音画无损直通 · 双激光双层杜比视界 PQ/HLG · WebXR</div>
+        <div class="ver">v127.13.23 完整包 · 音画无损直通 · 双激光 BL+EL 双层杜比视界 PQ/HLG · 逐帧峰值自动映射 · 硬件实时重建（PC 2K/4K）· WebXR 立体影院<br><span style="opacity:.7">v127.13.23：换片卡旧帧根因修死——换的片若是 HEVC / 10bit / HDR，内核根本解不出视频帧（videoWidth 恒 0，弧幕纹理保留上一部片最后一帧，声音在走画面不动）；现在换片前先深度探测编码，不可播即自动转码（10bit→8bit 色调映射，NVENC 失败自动回退 libx264，四组参数依次重试）再上屏，转码期间清帧绝不显示旧片；DLSS5 与打包垃圾彻底清空（死资产、NGX 宿主、16 份备份、5 个测试 webm 全部移出，asar 91.9MB）</span></div>
+        <div class="size">Deep space viewing.zip · 完整压缩包（zip）· 约 380 MB · 解压后双击 DeepSpaceTheater.exe 运行<br><span style="font-size:11px;opacity:.7;word-break:break-all">SHA256：21274b85f99d9b704570587a0dae674ba0b903319589367ebc5fdf9bd50ec734</span></div>
+        <a href="https://aka.doubaocdn.com/s/1MOarOUjPr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下载</a>
+        <a href="https://github.com/Lyx2699/cosmic-trajectory/releases" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-size:12px;opacity:.75">GitHub 备用下载（国内网络可能较慢）</a>
+        <a href="#versions" style="display:block;margin-top:8px;font-size:12px;opacity:.75">查看本版更新内容 ↓</a>
+      </div>
+      <div class="dl">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>Android 版</div>
+        <div class="desc">深空影院移动端 · Android WebView · 原生 GPU 面板 · 无损直通 · 双层杜比视界 · 3D / 4D</div>
+        <div class="ver">Android v127.13.23 · 无损直通 · 双激光双层杜比视界 + 强光DV（空间光重建 · 透射/折射/反射/间接反弹）· 硬件重建 2K/4K<br><span style="opacity:.7">同款换片无帧守护：换片后 1 秒内检测到解不出画面，立即清屏并明示片源编码要求，绝不定格在上一部片最后一帧；重播无声自愈、强光DV 无光晕不变</span></div>
+        <div class="size">APK 安装包 · 约 130 MB · 手机直接下载 · 同签名覆盖安装<br><span style="font-size:11px;opacity:.7;word-break:break-all">SHA256：f3240baa054485ce06785c0cb708a3723b3732acbe7dbc20edeca69cf127ae80</span></div>
+        <a href="https://aka.doubaocdn.com/s/Poba2qQawQ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>手机下载</a>
+        <a href="https://github.com/Lyx2699/cosmic-trajectory/releases" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-size:12px;opacity:.75">GitHub 备用下载（国内网络可能较慢）</a>
+        <a href="#versions" style="display:block;margin-top:8px;font-size:12px;opacity:.75">查看本版更新内容 ↓</a>
+      </div>
+      <div class="dl">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-1.5 6-4 6-8V7l-6-3-6 3v7c0 4 2 6.5 6 8z"/><path d="m9 12 2 2 4-4"/></svg>音频引擎</div>
+        <div class="desc">7.1.4 动态对象空间音频 · 影院级声场</div>
+        <div class="ver">7.1.4</div>
+        <div class="size">12 声道 bed + 动态对象 · 空间扩宽 · 声音跟随镜头</div>
+        <a href="#versions" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>详情</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mixer" style="padding-top:36px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">MIXER</div>
+      <h2>宇宙音轨调音台 · 独立应用</h2>
+      <p>宇宙/真空音轨全景声调音台 v1.0 · 9 段处理链 · 7.1.4 全景声 · YZV/ZKV 对象编码 · 双端下载</p>
+    </div>
+    <div class="dl-grid">
+      <div class="dl">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3h6M10 18h4"/></svg>Windows 版</div>
+        <div class="desc">调音台桌面端 · Electron x64 · 解压即用</div>
+        <div class="ver">v1.0</div>
+        <div class="size">zip 压缩包 · 约 116.6 MB</div>
+        <a href="https://github.com/Lyx2699/cosmic-trajectory/releases/download/v1.1/CosmicSoundMixer-Windows-v1.0.zip" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下载</a>
+        <a href="https://my.feishu.cn/file/WGZVbHLv8oo0JdxefgkcsMd0nOh" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-size:12px;opacity:.75">飞书网盘下载（国内直连快）</a>
+      </div>
+      <div class="dl">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>Android 版</div>
+        <div class="desc">调音台移动端 · Android WebView · 直接安装</div>
+        <div class="ver">v1.0</div>
+        <div class="size">APK 安装包 · 约 3.8 MB · 手机直接下载</div>
+        <a href="https://my.feishu.cn/file/WhE9boyoroxxLwxPCgLc4rqxnyb" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>手机下载</a>
+        <a href="https://github.com/Lyx2699/cosmic-trajectory/releases/download/v1.1/CosmicSoundMixer-v1.0-Android.apk" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-size:12px;opacity:.75">GitHub 备用下载（国内网络可能较慢）</a>
+      </div>
+      <div class="dl">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-1.5 6-4 6-8V7l-6-3-6 3v7c0 4 2 6.5 6 8z"/><path d="m9 12 2 2 4-4"/></svg>签名校验</div>
+        <div class="desc">APK 的 V4 签名文件（.idsig）</div>
+        <div class="ver">校验用</div>
+        <div class="size">约 38 KB · 与 APK 同目录安装校验</div>
+        <a href="https://my.feishu.cn/file/BYbBbsZGvof0uwxe3lhcoApmnhE" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下载</a>
+        <a href="https://github.com/Lyx2699/cosmic-trajectory/releases/download/v1.1/CosmicSoundMixer-v1.0-Android.apk.idsig" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-size:12px;opacity:.75">GitHub 备用下载（国内网络可能较慢）</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docs" style="padding-top:36px">
+  <div class="wrap">
+    <div class="doc">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div>
+      <h3>简介与使用说明文档</h3>
+      <p>安装方式、功能清单、双激光 BL+EL 双层杜比视界 PQ / HLG、逐帧峰值自动映射、原生 GPU 面板与硬件重建档位（PC 2K/4K · 移动端 2K/4K）、音画无损直通与音频链路切换、4D 弧幕与 12 种 3D 映射、WebXR 头显（Windows）、链接解析与调试资源库使用指南。</p>
+      <a href="https://my.feishu.cn/docx/KAmmdI5u0o1juHx7w08c7pmYn5d" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        打开使用说明
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="versions" style="padding-top:48px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">VERSIONS</div>
+      <h2>版本演进</h2>
+      <p>当前为 PC v127.8.0 / Android v127.10.0：音画无损直通、双激光 BL+EL 双层杜比视界、逐帧峰值自动、硬件实时重建与 WebXR 立体影院。</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="v">v127.13.23 · 本版（Android / PC）</div><div class="d"><b>换片画面卡在上一部最后一帧的根因终于抓到了</b>：不是渲染链断链，也不是纹理没重绑，而是<b>换的新片 Chromium 内核根本解不出视频帧</b>——用户换的是 HEVC(hvc1) 片源，实测该片 <code>readyState=4 / duration 正常 / currentTime 在推进</code>，但 <code>videoWidth=0 / videoHeight=0</code>，即只有音频被解出来，视频帧从未上传纹理，弧幕上留着的就是上一部片的最后一帧，标题和时间轴却已经换成新片——与「换片后画面卡在换片那一帧」完全吻合。① <b>换片前深度探测</b>（内置 ffprobe 取 codec/profile/位深/色彩传递）：H.264 8bit 直接播；HEVC / 10bit / HDR / 其他内核不认的编码自动转码兜底，HDR 走 <code>zscale</code> 线性化 + Hable 色调映射回 BT.709，编码 <code>h264_nvenc</code>（p6/hq/qp17）失败自动回退 <code>libx264</code>（crf16），两种滤镜 × 两种编码共四组依次重试，音轨可 copy 就 copy、AC-3/E-AC-3/TrueHD/PCM 转 AAC 384k，输出 <code>+faststart</code> 并缓存（同文件同大小同修改时间秒级复用）。② <b>转码期间清帧</b>：立刻隐藏弧幕画布，绝不把旧片画面留在屏上；转码完成再重载，若期间用户又换片则放弃本次结果（防竞态，旧片转码结果不会抢上新片）。③ <b>无帧看门狗</b>：<code>readyState≥2 却 videoWidth=0</code> 连续两次即判「解不出画面」，清屏 + 强制适配重载，一次性兜底。实机真实 UI 选文件路径测三轮（H.264→HEVC→H.264）画面均正确切换，HEVC 自动转码后正常播放。④ <b>DLSS5 与打包垃圾彻底清空</b>：功能早已下线，但资产没清——<code>ds_dlss5.js</code>(133KB)、<code>ds_nr.js</code>、NGX 宿主 <code>nvngx.dll_host.exe</code>、16 份 <code>.bak</code> 备份、5 个测试 webm 全部移出包外，开发者调试资源库文案与角标死分支同删；asar 55 文件 99.0MB → 33 文件 91.9MB，零残留。移动端同款无帧守护（无转码能力，改为清屏 + 明示编码要求）。</div></div><div class="tl-item"><div class="v">v127.13.22（Android / PC）</div><div class="d"><b>全景声看完重头播放无声彻底解决 + 换片画面冻结双保险</b>：① <b>无声的根因是「无声看门狗」把音频母线永久压死</b>——全景声对象级接管期间原声母线本来就是 0（设计如此，避免原声与对象声叠加），但旧看门狗把「连续 3 秒零电平」判成故障，直接断开 src→analyser 与无损旁路、把 master 写成 0 并停掉看门狗，于是片尾交还、从头重播时母带/7.1.4 上混/音量/音画同步全失效。现在看门狗在 JOC 接管期直接跳过判定，真故障只做<b>幂等补连</b>（src→an / src→bypass）与增益自愈（master 1.45、outGain 0.94、bypass 1），<b>永不 disconnect、永不写 0、永不停止监控</b>；片尾 ended/play 捕获监听同步释放交叉淡化并归还总线，重播首个音频块即出声（实测量化：重播 0.6s 起输出电平 0.012→0.066，且 analyser 与 src 电平等值，证明链路完整）。② <b>换片画面冻结三处真实缺陷</b>——3D 帧循环在画布隐藏时把 rAF 清零后没有任何重启路径（现改为心跳续排 + 回车院/换片自动重启）；复用 three 场景时进入函数直接 return、从不恢复显示与帧循环（已修）；视频纹理可能在换片/元素重建后仍绑着上一部片的 <video>，弧幕因此永久定格在旧片最后一帧（现在每帧校验绑定、换片时一次性重建纹理并重绑弧幕/平面材质）。③ <b>新增画面冻结守护</b>：帧计数 2 秒零增长或画面指纹连续不变 → 四级自愈（重启帧循环 → 重传视频帧 → 重建画布 → 直出兜底），任何情况下画面都不会停在旧帧。双端同口径。</div></div><div class="tl-item"><div class="v">v127.13.18（Android / PC）</div><div class="d"><b>双层杜比视界块状模糊彻底根除（PQ 与 HLG 同一条链，双端同步）</b>：① <b>根因是解码态错位</b>——3D 弧幕把场景渲染目标（sRGB 编码值）当成线性光直接送进映射链，等于对源做一次 c^(1/2.4) 提亮，暗部被放大约 5 倍，源 H.264 暗场宏块与 4:2:0 色度噪声被放大成 20–40px 彩色大块；现在解码分三态：场景纹理走精确 sRGB 解码、2D 直出走 BT.1886 γ2.40、线性纹理走直通，PQ 与 HLG 共用同一条映射链，两条分支观感一致。② <b>中调曝光改在感知域做</b>——只提亮真正的中亮结构（0.045–0.360 平滑门控、γ0.42），近黑段一点不加，亮部层次回到旧版观感而暗部台阶不再被抬成块。③ <b>暗部色度连续收敛</b>——按亮度连续权重把色度收向同亮度灰（无邻域、无阈值判据，因此不会自己压出硬边），取消暗部补饱和，EL 增强层残差与强光溢出都不再叠到暗部，纯黑底不发光。④ <b>输出抖动按暗部加幅</b>（近黑 3.1 倍量化步），8bit 台阶沉进黑位。PC 实机 1920×1200 逐帧验收：亮墙橙粉明亮、暗墙纯黑无彩斑、云海边缘柔和无锯齿块；移动端星云帧星点锐利、无方块无彩斑。PC 152–166fps。</div></div><div class="tl-item"><div class="v">v127.13.17（Android / PC）</div><div class="d"><b>强光DV 去光晕，SDR→双层杜比视界按标准口径重建</b>：① <b>移动端强光DV 不再出现光晕雾带</b>——空间散射贡献从 0.46 降到平方衰减的 0.12、光核门控由 0.006/0.085 收紧到 0.18/0.50（没有强光核就不许有空间光），光传输采样半径由 26 texel 收到 9 texel、距离衰减 4.0 提到 8.0、上采样核从 2.0 texel 收到 0.9 texel，弧幕上边缘那条横向白雾带不再生成。② <b>整片糊白消除</b>——线性域提亮系数 0.66 降到 0.18 且只认紧核，加光上限 0.94 降到 0.45，烧穿到纯白必须有紧核能量支撑（阈值 0.93→0.955）且幅度减半，晃眼白点收窄减半；亮面细节保留，光爆发而不是糊成一片。③ <b>SDR→DV 转换走 BT.1886 γ2.40 精确解码</b>（BT.2408 的 SDR→HDR 上转换第一步，替掉 sRGB 分段曲线），暗部补饱和由 0.10 收到 0.035 并避开 8bit 压缩块所在码段——逆映射放大源压缩色块的路径被切断；双端的源解码抖动与输出抖动保持。④ <b>暗部轻抬 0.18→0.08</b>，源 8bit 块彻底沉进黑位。PC 实机 152–163fps，移动端与 PC 同源同参数。</div></div><div class="tl-item"><div class="v">v127.13.16（Android / PC）</div><div class="d"><b>画面彻底去块去网格：修的是位深与采样，不是调色</b>：① <b>源解码抖动</b>——1080P SDR 源只有 8 bit，PQ 映射会把源量化台阶整体拉开成暗块与色带；现在在转线性光之前加无规律 TPDF 抖动（±1 码值），把台阶打散为不可见细噪声。② <b>输出抖动</b>——8 bit 输出前加 IGN 无规律抖动（1 个量化步），能量保持地修正黑位，峰值不动。③ <b>删除双激光对纹理的半像素双采样</b>——原先逐帧翻转相位，等于每帧叠一层方向性低通，暗场表现为规律网格。④ <b>移除全部「邻域平均 / 局部平坦判据」暗部补丁</b>——它们自身会把画面压出硬边暗块与云雾纹。⑤ <b>GPU 崩溃安全标记不再跨启动继承</b>——此前会静默落回「原生视频直出」，让人误以为修复无效。整条链零邻域采样，因此不生成任何网格；暗部不再压块，亮部不再糊白。PC 4K 实机 122–148fps。</div></div><div class="tl-item"><div class="v">v127.11.1（Android / PC）</div><div class="d"><b>强光DV 改为真实空间光传输</b>：开关一开，设备 GPU 每帧不再只是把亮斑放大，而是先把片源里的亮区反投影成真实空间中的光——按亮度反推等效空间距离（越亮越近越强），形成带深度的辐射场；再以每个像素为受光面片，用邻域亮度梯度恢复表面朝向，逐像素跑透射（Beer–Lambert：被实体挡住的光过不来）、反射（Schlick–Fresnel：掠射角出金属感）、三通道分离折射（边缘出真实色散彩虹）与半球遮蔽下的间接反弹（暗部被周边亮处照亮）。12 方向 × 4 级空间半径共约 48 次采样，结果按半球积分取平均，所以满屏碎光（霓虹、星云）时不会被累计溢光洗白；光源本体不再被重复提亮、亮面不蒙雾，强光自然爆发而不是模糊光晕。全程纯片元着色器、逐帧、设备 GPU 本地推理，不走网络；PC 4K 实机 128–160fps、光传输阶段 0–0.1ms/帧，来回切换开关反应即开即生效。移动端与 PC 同源同参数。</div></div><div class="tl-item"><div class="v">v127.10.2（Android / PC）</div><div class="d"><b>影院内灰色网格全部删除</b>：影厅环境壳——灰色墙面、方格吊顶网格、蓝色竖线、两侧人群剪影、前排座椅剪影与地面反光——整层移除，4D 弧幕与 3D 变换里只剩弧形拼接大屏浮在深空星空粒子中，边缘不再出现任何灰色立面/柱体/网格结构，与 PC 端一致。Windows（asar 覆盖）与 Android 包同步更新，移动端开发者调试资源库同步到 v127.10.2。</div></div>
+      <div class="tl-item"><div class="v">v127.10.1（Android / PC）</div><div class="d"><b>强光DV 去模糊化：只爆发，不糊</b>：把原来的「紧核 + 宽翼大半径高斯」整段删除，宽翼高斯在低分辨率上等效近百像素的柔雾，观感偏模糊。新链路是<strong>紧核光能（2 趟 1 texel 高斯）+ 8 方向衍射星芒</strong>：8 条射线、每方向近段与远段各 8 次采样，沿射线取最大值保持细锐；<strong>面积闸门</strong>再判断中心能量与环均值，只有太阳/火焰/爆炸核心这类有面积的真光源才长星芒，界面上的小白点和细字不再冒星。亮度合成改为「光核 + 星芒」两段指数，画面<strong>绝无大半径光雾与块状</strong>；Android 与 PC 共用同一套着色器与参数，移动端调试资源库同步到 v127.10.1。</div></div>
+      <div class="tl-item"><div class="v">v127.10.0（Android / PC）</div><div class="d"><b>强光DV：高光真的爆出来</b>：原生GPU 面板「杜比视界」下新增「强光DV」开关，开启后由设备 GPU 逐帧推断高光能量——先在 1/6（移动端 1/8）分辨率做高光提取 + 多趟可分离高斯，得到<strong>紧核 + 宽翼</strong>两层光晕再回灌主片元；点状高光（太阳 / 金属反光 / 火花 / 爆炸中心）按真实光强向外爆发，中心烧到刺眼白并带一圈宽散射眩光，接近人眼直视强光的眩目感；大面积白光由逐帧高光覆盖率自动收敛，不会整幅糊白。半浮点渲染目标消除 8bit 分色带，画面<strong>不会压出块状</strong>；全程本机 GPU 逐帧，不走网络。Android 与 PC 同一套着色器，开关与强度持久化。</div></div>
+      <div class="tl-item"><div class="v">v127.9.11 · 移动端</div><div class="d"><b>重进影院后导入视频无效已修</b>：返回首页改为<strong>软休眠</strong>——不再拆掉三维场景、渲染器与视频元素，重进只唤醒同一条渲染链，随即就能选片播放；同时载片前若发现影院未就绪会自动拉起、必要时重建画布，杜绝"选了视频没反应"（本地相册与链接导入同一链路）。</div></div>
+      <div class="tl-item"><div class="v">v127.9.10</div><div class="d"><b>影院导入页回归首次进入状态</b>：从影院返回首页再进影院，不再残留上一部片的进度条、底部控制条与状态行，只呈现干净的"导入视频"页；进入时进度归零、按钮复位、上一轮链接报错文字清空。载入新片后控制条与状态行照常出现。</div></div>
+      <div class="tl-item"><div class="v">v127.9.9</div><div class="d"><b>换片定格彻底根治</b>：移动端不再走"每帧 drawImage 到画布 → 画布纹理"的间接链路，改为和 PC 完全一致的<strong>视频元素直连纹理</strong>——画面与音频来自同一个元素，物理上不可能出现"声音是新片、画面留在换片那一刻"。同时：视频元素挂进 1px 透明容器保证 WebView 稳定出帧；每帧对巨幕/弧幕/3D/4D 全部视频面做纹理绑定守门；视频时间停滞 1.6 秒自动轻踢续播。</div></div>
+      <div class="tl-item"><div class="v">v127.9.8</div><div class="d"><b>换片卡住真正根因修复</b>：① 移动端画布纹理在换片后被强制开了 mipmap——1080P 画布每帧重生成 mipmap，手机 GPU 帧率直接掉到个位数，表现为"换片后卡住"；现按纹理类型分离，画布纹理恒为双线性、不生成 mipmap。② 每帧核对巨幕实际绑定的纹理是否为当前视频纹理，错绑当场纠正（绑定守门）。③ 换片后若被 WebView 丢手势停在暂停态，1 秒内自动续播。</div></div>
+      <div class="tl-item"><div class="v">v127.9.7</div><div class="d"><b>换片不再卡住 + 重建不出块</b>：① 换片时复位缓冲尺寸与纹理绑定，并加冻结看门狗（上屏纹理 1.2 秒不更新就自动重绑续播）；② 重建采样半径按"输出/源"倍率换算，永远落在输出像素尺度，倍率越大高频自动收紧，不再把压缩块放大成块状；③ 移动端重建目标改为按屏幕像素实时定档（≥片源原生、上限 2560×1440），不再每帧硬顶 4K 把画面拖成幻灯片。</div></div>
+      <div class="tl-item"><div class="v">v127.9.6</div><div class="d"><b>移动端画面干净度对齐 PC</b>：① 视频缓冲改为跟随片源原生分辨率 1:1（上限 1920×1080），不再把 1080P 片源塞进固定尺寸缓冲再放大——这是画面"模糊块状"的根因；② 半分辨率锐化缓冲默认关闭，锐化算法改为全分辨率处理、移动端增益收敛，避免把压缩块锐化出来；③ 渲染像素比提到 2.0，屏幕不再欠采样发虚。默认链路只剩原生像素上屏 + 硬件实时重建。</div></div>
+      <div class="tl-item"><div class="v">v127.9.5</div><div class="d"><b>只留真功能 + 返回重进修复</b>：① 旧版遗留的四条特效链整体删除，入口、着色器通路与逐像素后处理全部移除，相关像素通路恒为 0，不再占一帧算力；② 修复影院内点「返回」回首页后再进影院不显示导入面板的问题，并清掉上一轮会话残留的解码错误浮层；③ 调试资源库同步收紧为 19 个本版实有模块。</div></div>
+      <div class="tl-item"><div class="v">v127.9.4</div><div class="d"><b>移动端与 PC 全面对齐</b>：① 音画全走无损链路——不再提前接管视频音频，声音由视频元素原生 PCM 1:1 直出（不进 WebAudio、不重采样、不过 EQ/激励/动态/限幅/上混），面板新增「🎚 音频链路」一键切换，直通增益端点精确到 1.000 / 0.000；按下全景声开关在同一个手势内建 7.1.4 链并出声（实测 ~25ms），音画共用同一媒体时钟。② 直接上 BL+EL 双层：没有独立增强轨时由 GPU 逐帧从基本层解析增强层残差，始终是双层叠投，状态行显示「BL+EL 双层（在线导出）」。③ 硬件实时重建扩为四段：2px 局部结构 → 4px 纹理层 → 8px + 16px 双尺度光影 → 细节自限 ±0.055，全部由设备硬件逐帧算，不走网络。④ 开发者调试资源库重写为 19 个真实模块（新增双激光双层杜比视界、音频链路、影院光影增强、影院内导出），新手教程整块删除，状态行加入版本戳。</div></div>
+      <div class="tl-item"><div class="v">v127.8.0</div><div class="d"><b>PC：只保留真实存在的能力</b>：开发者调试资源库重写为当前版本真实存在的 14 个模块（原生 GPU 增强、硬件实时重建、杜比视界映射、逐帧峰值映射、音画无损直通、7.1.4 对象音频、杜比全景声输出、3D 变换、4D 弧形大屏、VR 头显立体影院、影院播放链路、宇宙影厅场景、影院信息角标、全平台链接解析），历史停用项与不存在功能的叙述全部删除；新手教程整块移除；旧神经渲染插件面板与相关入口一并清除。</div></div>
+      <div class="tl-item"><div class="v">v127.7.0</div><div class="d"><b>影院内音画全部无损流映射与输出</b>：画面离屏渲染目标从按窗口宽度改为按原生像素（实测 3840×2144），头显贴图同步到 3840×2160；音频新增无损模式并默认开启，直接交给解码器直出、不再接入任何 WebAudio 处理链，PC 侧并行的第二条音轨在无损时停用，只保留一条解码链以锁相。实测 PQ 白块 0%、裁切 0%、117–165fps，12 秒播放的 currentTime 与墙钟差 −6.8ms。</div></div>
+      <div class="tl-item"><div class="v">v127.6.0</div><div class="d"><b>应用内原生 WebXR 立体影院</b>：不再用虚拟大屏镜像冒充 VR。影厅几何与影片纹理直接生成左右眼视图提交交换链，转头有视差与头部遮挡；桌面窗口保留为控制台，按钮、进度与参数沿用影院内同一套，不另开窗口；进入头显后按 ESC 即时退出。</div></div>
+      <div class="tl-item"><div class="v">v127.0 – v127.5</div><div class="d"><b>双激光杜比视界与逐帧峰值映射</b>：影院画布接入与真实双激光影厅一致的双层映射，PQ 走绝对亮度、HLG 保持 SDR 兼容，两条曲线各自独立；色域转换先于色调映射完成，高光滚降不切白、暗部保留细节；峰值改为逐帧自动分析，不再提供手调档位。原生 GPU 整帧离屏后处理同时支持 2K / 4K / 8K 硬件逐帧重建，纹理与光影全部在本机显卡上完成，单帧 1–6ms。</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand">Cosmic trajectory · 宇宙轨迹</div>
+    <div>Deep space cinema v1.3 · PC v127.8.0 / Android v127.10.0 · 音画无损直通 · 双激光双层杜比视界 · Electron Windows + Android WebView</div>
+    <div class="f-note">正式版功能持续维护更新；发现异常欢迎反馈，我们按版本节奏持续修复。</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var canvas=document.getElementById('stars');
+  if(!canvas)return;
+  var ctx=canvas.getContext('2d');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W,H,stars=[],N;
+  function resize(){
+    W=canvas.width=window.innerWidth;
+    H=canvas.height=window.innerHeight;
+    N=Math.min(110,Math.floor(W*H/16000));
+    stars=[];
+    for(var i=0;i<N;i++){
+      stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+0.3,s:reduce?0:(Math.random()*0.12+0.03),a:Math.random()*0.5+0.25,tw:Math.random()*6});
+    }
+  }
+  resize();
+  window.addEventListener('resize',resize);
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){
+      var st=stars[i];
+      if(!reduce){
+        st.y-=st.s;
+        if(st.y<-2){st.y=H+2;st.x=Math.random()*W;}
+      }
+      var a=st.a*(0.7+0.3*Math.sin(t/1000+st.tw));
+      ctx.beginPath();
+      ctx.arc(st.x,st.y,st.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(160,190,240,'+a.toFixed(3)+')';
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  if(reduce){draw(0);}else{requestAnimationFrame(draw);}
+})();
+</script>
+<style>
+/* v124.22.2 RGB渐变炫彩边缘灯效（与深空影院一致：霓虹灯带·参考图风格） */
+@property --ctAngle{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes ctSpin{to{--ctAngle:360deg}}
+.feat,.hl,.dl,.doc{
+  border:1.5px solid transparent!important;
+  background:linear-gradient(rgba(10,16,34,.96),rgba(10,16,34,.96)) padding-box,
+    conic-gradient(from var(--ctAngle),#ff0080,#ff8c00,#ffd700,#00e5ff,#8a2be2,#ff0080) border-box!important;
+  animation:ctSpin 4s linear infinite;
+  box-shadow:0 0 12px rgba(255,0,128,.25),0 0 24px rgba(0,229,255,.20),0 0 36px rgba(138,43,226,.25);
+}
+.btn{animation:ctBtnNeon 3.2s ease-in-out infinite}
+@keyframes ctBtnNeon{
+  0%,100%{border-color:rgba(255,0,128,.7)!important;box-shadow:0 0 8px rgba(255,0,128,.45),0 0 16px rgba(0,229,255,.25)}
+  25%{border-color:rgba(255,170,0,.7)!important;box-shadow:0 0 8px rgba(255,170,0,.45),0 0 16px rgba(255,0,128,.25)}
+  50%{border-color:rgba(0,229,255,.7)!important;box-shadow:0 0 8px rgba(0,229,255,.45),0 0 16px rgba(255,0,128,.25)}
+  75%{border-color:rgba(138,43,226,.7)!important;box-shadow:0 0 8px rgba(138,43,226,.45),0 0 16px rgba(0,229,255,.25)}
+}
+</style>
+</body>
+</html>
