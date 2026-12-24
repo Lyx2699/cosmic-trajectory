@@ -161,11 +161,11 @@ footer .f-note{max-width:640px;margin:0 auto;font-size:12px}
     <p class="lead">把每一段视频放进宇宙——影院内音画全部走无损流映射与输出（PCM 1:1 直送、原生像素纹理上屏，不重编码、不二次压缩），单解码器锁相，音画差始终在 10ms 以内。双激光杜比视界同时支持 PQ 与 HLG，并且始终是 BL+EL 双层叠投：先做色域转换、再逐帧色调映射，PQ 按绝对亮度、HLG 保持 SDR 兼容，高光爆得出来、暗部细节不糊；峰值逐帧自动分析，不需要手调。原生 GPU 整帧离屏后处理，纹理、局部结构、光影全部由本机硬件逐帧实时重建（PC 2K / 4K，移动端 2K / 4K，单帧毫秒级，不走网络重建）。戴上头显（Windows 版）进的是应用内原生 WebXR 三维影厅，不是虚拟大屏镜像。单块 180° 4D 弧形大屏、12 种 3D 映射、7.1.4 动态对象空间音频与全平台链接解析一并可用。</p>
     <p class="meta">Electron Windows · Android WebView · PC v127.16.5 · Android v127.16.5</p>
     <div class="cta">
-      <a class="btn primary" href="https://aka.doubaocdn.com/s/tTyJnXHFvJ" target="_blank" rel="noopener">
+      <a class="btn primary" href="https://aka.doubaocdn.com/s/Uadpk9xpwL" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         下载 Windows 版
       </a>
-      <a class="btn ghost" href="https://aka.doubaocdn.com/s/oR0w4tMkeU" target="_blank" rel="noopener">
+      <a class="btn ghost" href="https://aka.doubaocdn.com/s/qNUDl11w75" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         下载 Android 版
       </a>
@@ -255,8 +255,8 @@ footer .f-note{max-width:640px;margin:0 auto;font-size:12px}
         <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3h6M10 18h4"/></svg>Windows 版</div>
         <div class="desc">深空影院桌面端 · Electron x64 · 音画无损直通 · 双激光双层杜比视界 PQ/HLG · WebXR</div>
         <div class="ver">v127.16.5 完整包 · 冷启动先回首页（仅崩溃重载自动续播）· 星空层 GPU 动态化（星云/星系/星轨/粒子星点保留原构图逐帧实时着色）· 材质换图不再逐帧重建（与移动端同源口径）· 档位即重建分辨率（2K/4K/8K 逐帧重建）· 老片走 4× 神经重建 · 强光DV 光源拉至屏面峰值 · 首页能力标签对齐本版 · 往返首页不丢 DV/超分 · 音画无损直通 · 双激光 BL+EL 双层杜比视界 PQ/HLG · 逐帧峰值自动（上限 10000nit）· 硬件实时重建（PC 2K/4K/8K）· WebXR 立体影院<br><span style="opacity:.7">v127.14.1：整窗花屏 / 两种颜色的窗口修死——根因在 Electron 合成路径，不在 CSS：① 两条 GPU 内存缓冲开关（<code>disable-gpu-memory-buffer-compositor-resources</code>、<code>disable-native-gpu-memory-buffers</code>）会把合成器资源退回共享内存，大画布多图层时整块退化成纯青色；② 非标准 <code>gpu-rasterization-skia</code> 在 NVIDIA D3D11 上会花屏；③ 混合显卡笔记本的 DComp 表面出错会整窗错色错位。现已关闭这两条回退开关、停用非标准开关、禁掉 DirectComposition，合成回到纯 GPU（实测 ANGLE / NVIDIA RTX 5060 D3D11，gpu_compositing / rasterization / webgl 全 enabled）；连续 6 次切换 3D↔沉浸↔原生GPU、首页↔影院往返 3 轮共 12 帧真实屏幕采样，青色像素占比 0%。炫彩 RGB 描边保留（静态渐变，停掉逐帧流动的 background-position 动画，不再每帧重绘整条底栏）；底栏依旧全透明，没有改成深蓝实底。</span><br><span style="opacity:.7">v127.14.1：点击按钮黑一帧也修掉——3D 变换的 WebGL 渲染器改为进影院即预热，首次创建不再抢在点击瞬间；首帧未出时画布透明，透出下层画面，不再整屏纯黑 300ms。</span><br><span style="opacity:.7">v127.14.2：返回首页再进影院，自动载回上次片源并从断点继续播（移动端与 PC 一致）：返回只落盘断点不清会话，重进 300ms 载片、解码就绪即 seek 起播、1.6s 再校准一次；blob / file:// / 直链三种片源都能重挂，片名不再显示成 URL 编码路径。</span><br><span style="opacity:.7">v127.14.1：8K 档点击无反应修好——8K（7680×4320）与杜比视界互斥，切 8K 自动关闭 DV 映射并在面板明示，回 4K 立即恢复；8K 采样基准降到 3840 宽、隔帧重建，避免一步 7.1× 上采样放大暗部量化残差。</span></div>
-        <div class="size">Deep space viewing.zip · 完整压缩包（zip）· 约 382.0 MB · 解压后双击 DeepSpaceTheater.exe 运行<br><span style="font-size:11px;opacity:.7;word-break:break-all">SHA256：b645fab697db8a40998b7697c00f64c119f8b6f50dfb24de479f48ac04d8edf4</span></div>
-        <a href="https://aka.doubaocdn.com/s/tTyJnXHFvJ" target="_blank" rel="noopener">
+        <div class="size">Deep space viewing.zip · 完整压缩包（zip）· 约 382.0 MB · 解压后双击 DeepSpaceTheater.exe 运行<br><span style="font-size:11px;opacity:.7;word-break:break-all">SHA256：70400618d4e3c1aa1a451a9acf2d5981e44e6639c0b5ce93f1e6f6937b104792</span></div>
+        <a href="https://aka.doubaocdn.com/s/Uadpk9xpwL" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下载</a>
         <a href="https://github.com/Lyx2699/cosmic-trajectory/releases" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-size:12px;opacity:.75">GitHub 备用下载（国内网络可能较慢）</a>
         <a href="#versions" style="display:block;margin-top:8px;font-size:12px;opacity:.75">查看本版更新内容 ↓</a>
@@ -265,8 +265,8 @@ footer .f-note{max-width:640px;margin:0 auto;font-size:12px}
         <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>Android 版</div>
         <div class="desc">深空影院移动端 · Android WebView · 原生 GPU 面板 · 无损直通 · 双层杜比视界 · 3D / 4D</div>
         <div class="ver">Android v127.16.5 · 冷启动先回首页（仅崩溃重载自动续播）· 星空层 GPU 动态化（星云/星系/星轨/粒子星点保留原构图逐帧实时着色）· 超分开机不再黑屏（材质不再逐帧重编译 · 自检降级保底）· 档位即重建分辨率（2K/4K 逐帧重建）· 老片走 4× 神经重建 · 强光DV 光源拉至屏面峰值 · 首页能力标签对齐本版 · 杜比全景声当帧生效 · 影院底栏单行 · 自动横竖屏 · 无损直通 · 双激光双层杜比视界 + 强光DV（空间光重建 · 透射/折射/反射/间接反弹）· 硬件重建 2K/4K<br><span style="opacity:.7">v127.14.4（移动端）：影院内「真 E-AC-3 JOC 码流」整条路径删除——不再编码、不再解码、不再用 10ms 渐变把原声压零。全景声开关按下即当帧生效（实测 set() 25ms），走对象级渲染：7.1/48kHz、15 对象、HRTF 双耳 + 天空声道，输出增益 0.94、母线 1.45 全程不归零，开关连打、旋转横竖屏、返回首页重进都不断音、不静音、不等待编码；面板去掉码率/窗口两个码流旋钮，只留声道布局与空间扩展。PC 端本轮不改（仍 v127.14.2），其真码流回环已实测出声正常。</span><br><span style="opacity:.7">v127.14.3：底栏压成一横——播放键 / 进度 / 时间 / 音量 / 3D变换 / 沉浸 / 更换视频 / 原生GPU 全部单行不折行（窄屏 410px 以下再收一档，横屏放大触控尺寸）；自动横竖屏——手机物理横置时应用内自动切横屏布局（影院满幅、底栏放大、首页改左右两栏），竖置自动回竖屏，旋转过程不停播、杜比视界（pq）与硬件重建不丢；底栏保持全透明、炫彩 RGB 描边保留，无红色调试底色。本轮只改移动端，PC 端仍是 v127.14.2。</span><br><span style="opacity:.7">v127.14.1：与 PC 完全同口径——底栏与按钮不再逐帧重绘（停掉 rgbFlow 逐帧动画，炫彩 RGB 描边保留为静态渐变）、3D 画布首帧透明、进影院即预热渲染器，不再出现窗口闪一下或两种颜色的窗口；峰值逐帧自动、上限 10000nit，HUD 显示片源上限；底栏保持透明。</span></div>
-        <div class="size">APK 安装包 · 约 120.1 MB · 手机直接下载 · 同签名覆盖安装<br><span style="font-size:11px;opacity:.7;word-break:break-all">SHA256：10d0d1a6d95006eb696eee41335f07e4a2eee824e3ccbaaf28a8718b92127e38</span></div>
-        <a href="https://aka.doubaocdn.com/s/oR0w4tMkeU" target="_blank" rel="noopener">
+        <div class="size">APK 安装包 · 约 120.1 MB · 手机直接下载 · 同签名覆盖安装<br><span style="font-size:11px;opacity:.7;word-break:break-all">SHA256：8f602ea40d3eb089be47ffca3af34a2558801f26b49d2a2ff9139fdce5021ca1</span></div>
+        <a href="https://aka.doubaocdn.com/s/qNUDl11w75" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>手机下载</a>
         <a href="https://github.com/Lyx2699/cosmic-trajectory/releases" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-size:12px;opacity:.75">GitHub 备用下载（国内网络可能较慢）</a>
         <a href="#versions" style="display:block;margin-top:8px;font-size:12px;opacity:.75">查看本版更新内容 ↓</a>
